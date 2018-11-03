@@ -19,7 +19,7 @@ Example request body:
     }
 ```
 
-If the user/pass is found in our databse, you'll be given a repsonse like this:
+If the user/pass is found in our database, you'll be given a response like this:
 ```javascript
     {
         status: 'ok',
@@ -129,7 +129,7 @@ Method: `POST`
 Example request body
 ```javascript
     {
-        teacher: teacherObject,
+        teacher: teacherObjectID,
         student_id: '333', // The 3 Digit student ID of the new student
         deleted: false // Optional. Will almost always be false. Just specifies if the new student should be marked as deleted or not
     }
@@ -154,7 +154,7 @@ Example request body
     {
         student_id: '412',
         deleted: true,
-        teacher: teacherObject,
+        teacher: teacherObjectID,
     }
 ```
 
@@ -232,7 +232,7 @@ Example request body
         sub_unit: subunit
     }
 ```
-Example reponse body
+Example response body
 ```javascript
     {
         status: 'ok',
