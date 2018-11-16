@@ -91,8 +91,8 @@ This route requires a Teacher JWT
 Example request body:
 ```javascript
     {
-        password: "NewPasssword" //The new password, must be at least 7 characters
-
+        password: "NewPassword", //The new password, must be at least 7 characters
+        confirm_passport: "NewPassword" //Same password again, no client side validation here!
     }
 ```
 
@@ -100,7 +100,5 @@ Example response body:
 ```javascript
     {
         status: 'ok',
-        token: jwtToken,
-        student: student
     }
 ```
