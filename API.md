@@ -1,83 +1,9 @@
 # External Developer's API Guide for Brainy Kids Applications
-#### Last updated 10/21/18 by Asher Kenerly
+#### Last updated 11/15/18 by Luke Senseney
 
-# Quick Start
-If you're a developer working on an app you want to intigtrate into the Brainy Kids app family, the following tutorial should get you started quickly.
+# Authentication
+All routes on this page require JWT authentication. To get started with authentication, please see the [authentication page](https://github.com/jvt/Brainy-Kids/wiki/Authentication).
 
-## Getting a JWT token
-You'll quickly find that you can't get far without a JWT token from our backend. This is how we implement security for our application. In several of these examples, you will see a place for the JWT token to be passed as a body parameter to our API. As seen in the parameters below, every user is consdiered a "Teacher", but don't be dismayed, developers will sign in as teachers as well!
-
-Route: `/api/session/login`  
-Method: `POST`  
-Example request body:
-```javascript
-    {
-        email: "teacher@school.edu",
-        // The bcrypt generated hash for "iLoveCats!!"
-        password: "$2y$12$4iM.4WX.d/S4dvzEaJMBLurjK7sTz4XYgqx0zPENmVFKK0Cy6hU5K"
-        
-    }
-```
-
-If the user/pass is found in our database, you'll be given a response like this:
-```javascript
-    {
-        status: 'ok',
-        token: jwtToken, // this is your JWT Token, be sure to save it!
-        teacher: cleanTeacher // This is your Teacher object for reference
-    }
-```
-
-Otherwise, expect a response like this:
-```javascript
-    {
-        status: 'error',
-        message: 'Your email / password combination is incorrect.'
-    }
-```
-
-## Registering
-Well you're able to sign in now, but what about registering in the first place? That would look something like this:
-
-Route: `/api/session/register`  
-Method: `POST`  
-Example request body:
-```javascript
-    {
-        name: 'Jane Doe',
-        email: 'teacher@school.edu',
-        password: 'iLoveCats!!'
-    }
-```
-
-If the teacher is not already found in the databse and everything checks out, expect a response like this:
-```javascript
-    {
-        status: 'ok',
-        teacher: teacherObject, // Object representation you as a teacher
-        token: yourJWTtoken // Your JWT token
-    }
-```
-
-## Student Login
-
-Route: `/api/session/student`  
-Method: `POST`  
-Example request body:
-```javascript
-    {
-        student_id: '503' // The 3-Digit student ID
-    }
-```
-
-Example response body:
-```javascript
-    {
-        status: 'ok',
-        token: jwtToken,
-        student: student
-    }
-```
 
 ## Focus Items, Students, and Programs
 Thankfully, each of these items follow the same straight forward CRUD pattern of interaction. Here you will find details of each
