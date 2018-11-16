@@ -102,3 +102,53 @@ Example response body:
         status: 'ok',
     }
 ```
+
+## Get Teacher Info
+This route gets the information stored on the logged in teacher.
+
+Route: `/api/session/info`  
+Method: `GET`
+This route requires a Teacher JWT
+Example request body:
+```javascript
+    {
+    }
+```
+
+Example response body:
+```javascript
+    {
+        status: 'ok',
+        teacher: {
+            name: "LoggedInTeachers Name",
+            email: "teachersEmail@aol.com",
+            teacher_id: "007", //Three digit teacher id as a string
+            _id: "23234a344e9304f909b09c" //Internal id used for API calls
+        }
+    }
+```
+
+## Get Student Info
+This route gets the information stored on the logged in student.
+
+Route: `/api/session/studentinfo`  
+Method: `GET`
+This route requires a Student JWT
+Example request body:
+```javascript
+    {
+    }
+```
+
+Example response body:
+```javascript
+    {
+        status: 'ok',
+        teacher: {
+            teacher: "398593284923a0099e0099d0", //Internal id of the Teacher this student is associated with
+            student_id: "007", //Three digit student id as a string
+            _id: "23234a344e9304f909b09c", //Internal id used for API calls
+            deleted: false //True if this student has been deleted
+        }
+    }
+```
