@@ -7,9 +7,18 @@ Example response body:
 *This will always turn at least an empty array*
 ```javascript
     {
-        status: 'ok',
-        focusitems: [
-            item1,
+        "status": "ok",
+        "focusitems": [
+            {
+             "name": ,
+             "program": {
+                         "name": "Sample Program",
+                         "description": "Providing sample programs",
+                         "type": "website"
+                         },
+             "unit": "unit",
+             "subunit": "subunit"
+             },
             item2,
             ...
         ]
@@ -24,17 +33,26 @@ Parameters:
 Example response body:
 ```javascript
     {
-        status: 'ok',
-        focusitem: focusitemObject
+        "status": "ok",
+        "focusitem": {
+                      "name": ,
+                      "program": {
+                                 "name": "Sample Program",
+                                 "description": "Providing sample programs",
+                                 "type": "website"
+                                 },
+                      "unit": "unit",
+                      "subunit": "subunit"
+                      }
     }
 ```
 
 Or if there was an error in the focusitem lookup:
 ```javascript
     {
-        status: 'error',
-        error: err,
-        message: 'An unexpected internal server error has occurred!',
+        "status": "error",
+        "error": err,
+        "message": "An unexpected internal server error has occurred!"
     }
 ```
 
@@ -44,17 +62,26 @@ Method: `POST`
 Example request body
 ```javascript
     {
-        name: name,
-        program: program,
-        unit: unit,
-        sub_unit: subunit
+        "name": "New Focus Item",
+        "program": program,
+        "unit": "unit",
+        "sub_unit": "subunit"
     }
 ```
 Example response body
 ```javascript
     {
-        status: 'ok',
-        student: focusitemObject
+        "status": "ok",
+        "focusitem": {
+                      "name": "New Focus Item",
+                      "program": {
+                                 "name": "Sample Program",
+                                 "description": "Providing sample programs",
+                                 "type": "website"
+                                 },
+                      "unit": "unit",
+                      "subunit": "subunit"
+                      }
     }
 ```
 
@@ -68,18 +95,27 @@ Example request body
 *All members are optional*
 ```javascript
     {
-        name: name,
-        program: program,
-        unit: unit,
-        sub_unit: subunit
+        "name": "Updated Focus Item",
+        "program": program,
+        "unit": "unit",
+        "sub_unit": "subunit"
     }
 ```
 
 Example reponse body
 ```javascript
     {
-        status: 'ok',
-        focusitem: updatedFocusitem,
+        "status": "ok",
+        "focusitem": {
+                      "name": "Updated Focus Item",
+                      "program": {
+                                 "name": "Sample Program",
+                                 "description": "Providing sample programs",
+                                 "type": "website"
+                                 },
+                      "unit": "unit",
+                      "subunit": "subunit"
+                      }
     }
 ```
 
@@ -93,6 +129,6 @@ Parameters:
 Example response body:  
 ```javascript
     {
-        status: 'ok'
+        "status": "ok"
     }
 ```
