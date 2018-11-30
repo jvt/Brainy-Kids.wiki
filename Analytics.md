@@ -7,11 +7,11 @@ Method: `POST`
 Example request body:
 ```javascript
     {
-        student: studentObject,
-        program: programObject,
-        focus_item: focusitemObject,
-        time_watching: 115, // Time in seconds spent watching 
-        total_video_time: 130 // Time in seconds of the duration of the video
+        "student": studentObject,
+        "program": programObject,
+        "focus_item": focusitemObject,
+        "time_watching": 115, // Time in seconds spent watching 
+        "total_video_time": 130 // Time in seconds of the duration of the video
     }
 ```
 Example response body:  
