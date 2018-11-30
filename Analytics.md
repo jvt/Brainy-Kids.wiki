@@ -1,4 +1,3 @@
-# Analytics
 Analytics are the backbone of all the reporting and processing that Brainy Kids does. The analytics creation routes are below:
 
 ### Hearatale
