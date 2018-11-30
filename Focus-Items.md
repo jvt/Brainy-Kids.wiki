@@ -10,7 +10,7 @@ Example response body:
         "status": "ok",
         "focusitems": [
             {
-             "name": ,
+             "name": "A Focus Item",
              "program": {
                          "name": "Sample Program",
                          "description": "Providing sample programs",
@@ -19,7 +19,16 @@ Example response body:
              "unit": "unit",
              "subunit": "subunit"
              },
-            item2,
+            {
+             "name": "Another Focus Item",
+             "program": {
+                         "name": "Another Program",
+                         "description": "Providing the other sample programs",
+                         "type": "mobile game"
+                         },
+             "unit": "unit",
+             "subunit": "subunit"
+             },
             ...
         ]
     }
