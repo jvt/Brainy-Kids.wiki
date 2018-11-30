@@ -3,7 +3,7 @@ This application uses a JSON Web Token(JWT) to track and authenticate each user 
 ## Getting a JWT token
 Note: every user is considered either a "Teacher" or a "Student". Developers or Admins will sign in as teachers.
 
-Route: `/api/session/login`  
+#### Route: `/api/session/login`  
 Method: `POST`  
 This route requires no JWT.
 Example request body:
@@ -11,7 +11,6 @@ Example request body:
     {
         email: "teacher@school.edu",
         password: "iLoveCats!!"
-        
     }
 ```
 
@@ -21,7 +20,13 @@ If the user is found in our database and the password is correct, you'll be give
         status: 'ok',
         token: 'NA95PfGVmgzOXZrDEd7M6MzWj1gT5wLjJ3pnIH15AAvNqAhPJ7fS0ODN6mBz', // this is your JWT Token, be sure to save it!
         teacher: {
-            // Your teacher data is provided here
+            "_id": "5bdf58e7b9bfebb9ee3848d9",
+            "name": "George Burdell",
+            "email": "teacher@school.edu",
+            "teacher_id": "001",
+            "createdAt": "2018-11-04T20:39:03.144Z",
+            "updatedAt": "2018-11-29T02:22:47.737Z",
+            "__v": 0
         }
     }
 ```
@@ -37,7 +42,7 @@ Otherwise, expect a response like this:
 ## Registering
 Well you're able to sign in now, but what about registering in the first place? That would look something like this:
 
-Route: `/api/session/register`  
+##### Route: `/api/session/register`  
 Method: `POST`  
 This route requires no JWT.
 Example request body:
@@ -49,18 +54,26 @@ Example request body:
     }
 ```
 
-If the teacher is not already found in the databse and everything checks out, expect a response like this:
+If the teacher is not already found in the database and everything checks out, expect a response like this:
 ```javascript
     {
         status: 'ok',
-        teacher: teacherObject, // Object representation you as a teacher
-        token: yourJWTtoken // Your JWT token
+        teacher: {
+            "_id": "5bdf58e7b9bfebb9ee3848d9",
+            "name": "Jane Doe",
+            "email": 'teacher@school.edu',
+            "teacher_id": "003",
+            "createdAt": "2018-11-04T20:39:03.144Z",
+            "updatedAt": "2018-11-29T02:22:47.737Z",
+            "__v": 0
+        },
+        token: 'NA95PfGVmgzOXZrDEd7M6MzWj1gT5wLjJ3pnIH15AAvNqAhPJ7fS0ODN6mBz' // Your JWT token
     }
 ```
 
 ## Student Login
 
-Route: `/api/session/student`  
+#### Route: `/api/session/student`  
 Method: `POST`  
 This route requires no JWT
 Example request body:
@@ -83,7 +96,7 @@ Note: students are created using the [students API](https://github.com/jvt/Brain
 ## Reset Teacher Password
 This route changes the password for the logged in teacher.
 
-Route: `/api/session/resetpassword`  
+#### Route: `/api/session/resetpassword`  
 Method: `POST`  
 This route requires a Teacher JWT
 Example request body:
