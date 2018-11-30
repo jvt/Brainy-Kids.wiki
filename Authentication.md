@@ -1,8 +1,5 @@
-# External Developer's Authentication Guide for Brainy Kids Applications
-#### Last updated 11/15/18 by Luke Senseney
+This application uses a JSON Web Token(JWT) to track and authenticate each user and API request. Most routes require a valid JWT in the `Authorization` header as `Bearer [JWT]`. This guide provides explanations and details on each related route related to getting JWTs.
 
-# Introduction
-Our application uses A JSON Web Token(JWT) to track and authenticate each user. Most routes require a valid JWT in the `Authorization` header as `Bearer [JWT]`. This guide provides explanations and details on each related route related to getting JWTs.
 ## Getting a JWT token
 Note: every user is considered either a "Teacher" or a "Student". Developers or Admins will sign in as teachers.
 
@@ -18,12 +15,14 @@ Example request body:
     }
 ```
 
-If the user/pass is found in our database, you'll be given a response like this:
+If the user is found in our database and the password is correct, you'll be given a response like this:
 ```javascript
     {
         status: 'ok',
-        token: jwtToken, // this is your JWT Token, be sure to save it!
-        teacher: cleanTeacher // This is your Teacher object for reference
+        token: 'NA95PfGVmgzOXZrDEd7M6MzWj1gT5wLjJ3pnIH15AAvNqAhPJ7fS0ODN6mBz', // this is your JWT Token, be sure to save it!
+        teacher: {
+            // Your teacher data is provided here
+        }
     }
 ```
 
