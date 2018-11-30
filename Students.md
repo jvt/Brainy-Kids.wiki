@@ -7,10 +7,18 @@ Example response body:
 *This will always turn at least an empty array*
 ```javascript
     {
-        status: 'ok',
-        student: [
-            student1,
-            student2,
+        "status": "ok",
+        "student": [
+            {
+             "student_id": "5bb1495f63240ad534d40f6f",
+             "teacher": "43b1795f63240cd534940f2f",
+             "deleted": "false"
+             },
+            {
+             "student_id": "7bb1395f63141ad534d90a6f",
+             "teacher": "13b2795f33245cd53694072c",
+             "deleted": "false"
+             },
             ...
         ]
     }
@@ -24,8 +32,12 @@ Parameters:
 Example response body:
 ```javascript
     {
-        status: 'ok',
-        student: studentObject
+        "status": "ok",
+        "student": {
+                    "student_id": "5bb1495f63240ad534d40f6f",
+                    "teacher": "43b1795f63240cd534940f2f",
+                    "deleted": "false"
+                    }
     }
 ```
 
@@ -44,16 +56,20 @@ Method: `POST`
 Example request body
 ```javascript
     {
-        teacher: teacherObjectID,
-        student_id: '333', // The 3 Digit student ID of the new student
-        deleted: false // Optional. Will almost always be false. Just specifies if the new student should be marked as deleted or not
-    }
+        "teacher": "123",
+        "student_id": "456", // The 3 Digit student ID of the new student
+        "deleted": "false" // Optional. Will almost always be false. Just specifies if the new student should be marked as deleted or not
+     }
 ```
 Example reponse body
 ```javascript
     {
-        status: 'ok',
-        student: studentObject
+        "status": "ok",
+        "student": {
+                    "student_id": "5bb1495f63240ad534d40f6f",
+                    "teacher: "43b1795f63240cd534940f2f",
+                    "deleted": "false",
+                    }
     }
 ```
 
@@ -67,17 +83,21 @@ Example request body
 *All members are optional*
 ```javascript
     {
-        student_id: '412',
-        deleted: true,
-        teacher: teacherObjectID,
+        "student_id": "456",
+        "deleted": "true",
+        "teacher": "123"
     }
 ```
 
 Example reponse body
 ```javascript
     {
-        status: 'ok',
-        student: updatedStudent,
+        "status": "ok",
+        "student": {
+                    "student_id": "5bb1495f63240ad534d40f6f",
+                    "teacher": "43b1795f63240cd534940f2f",
+                    "deleted": "true"
+                   }
     }
 ```
 
@@ -91,6 +111,6 @@ Parameters:
 Example response body:  
 ```javascript
     {
-        status: 'ok'
+        "status": "ok"
     }
 ```
