@@ -13,8 +13,7 @@ Example request body:
 ```javascript
     {
         email: "teacher@school.edu",
-        // The bcrypt generated hash for "iLoveCats!!"
-        password: "$2y$12$4iM.4WX.d/S4dvzEaJMBLurjK7sTz4XYgqx0zPENmVFKK0Cy6hU5K"
+        password: "iLoveCats!!"
         
     }
 ```
