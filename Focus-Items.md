@@ -11,21 +11,13 @@ Example response body:
         "focusitems": [
             {
              "name": "A Focus Item",
-             "program": {
-                         "name": "Sample Program",
-                         "description": "Providing sample programs",
-                         "type": "website"
-                         },
+             "program": "5bb1495e63240ad534d40c05",
              "unit": "unit",
              "subunit": "subunit"
              },
             {
              "name": "Another Focus Item",
-             "program": {
-                         "name": "Another Program",
-                         "description": "Providing the other sample programs",
-                         "type": "mobile game"
-                         },
+             "program": "7b251496e63230a534d40c05",
              "unit": "unit",
              "subunit": "subunit"
              },
@@ -44,12 +36,8 @@ Example response body:
     {
         "status": "ok",
         "focusitem": {
-                      "name": ,
-                      "program": {
-                                 "name": "Sample Program",
-                                 "description": "Providing sample programs",
-                                 "type": "website"
-                                 },
+                      "name": "A Focus Item",
+                      "program": "5bb1495e63240ad534d40c05",
                       "unit": "unit",
                       "subunit": "subunit"
                       }
@@ -83,11 +71,7 @@ Example response body
         "status": "ok",
         "focusitem": {
                       "name": "New Focus Item",
-                      "program": {
-                                 "name": "Sample Program",
-                                 "description": "Providing sample programs",
-                                 "type": "website"
-                                 },
+                      "program": "7bb5498e63220ad531d40c65",
                       "unit": "unit",
                       "subunit": "subunit"
                       }
@@ -117,11 +101,7 @@ Example reponse body
         "status": "ok",
         "focusitem": {
                       "name": "Updated Focus Item",
-                      "program": {
-                                 "name": "Sample Program",
-                                 "description": "Providing sample programs",
-                                 "type": "website"
-                                 },
+                      "program": "7bb5498e63220ad531d40c65",
                       "unit": "unit",
                       "subunit": "subunit"
                       }
