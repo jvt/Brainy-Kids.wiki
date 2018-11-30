@@ -7,16 +7,24 @@ Example response body:
 *This will always turn at least an empty array*
 ```javascript
     {
-        status: 'ok',
-        programs: [
-           program1,
-           program2,
+        "status": "ok",
+        "programs": [
+          {
+           "name": "Sample Program",
+           "description": "Providing sample programs",
+           "type": "website"
+           },
+           {
+           "name": "New Program",
+           "description": "A new program",
+           "type": "mobile game"
+           },
             ...
         ]
     }
 ```
 ### Get One
-Route: `/api/focusitem/:id`  
+Route: `/api/program/:id`  
 Method: `GET`  
 Parameters:  
 * `id` is the program object id
@@ -24,17 +32,21 @@ Parameters:
 Example response body:
 ```javascript
     {
-        status: 'ok',
-        program: programObject
+        "status": "ok",
+        "program": {
+                    "name": "Sample Program",
+                    "description": "Providing sample programs",
+                    "type": "website"
+                    }
     }
 ```
 
 Or if there was an error in the program lookup:
 ```javascript
     {
-        status: 'error',
-        error: err,
-        message: 'An unexpected internal server error has occurred!',
+        "status": "error",
+        "error": err,
+        "message": "An unexpected internal server error has occurred!",
     }
 ```
 
@@ -44,16 +56,20 @@ Method: `POST`
 Example request body
 ```javascript
     {
-		name: name,
-		description: description,
-		type: type,
+		"name": "New Program",
+		"description": "A new program",
+		"type": "mobile game" // can only be either "mobile game" or "website"
     }
 ```
 Example reponse body
 ```javascript
     {
-        status: 'ok',
-        program: program
+        "status": "ok",
+        "program": {
+                   "name": "New Program",
+		   "description": "A new program",
+		   "type": "mobile game"
+                   }
     }
 ```
 
@@ -67,17 +83,21 @@ Example request body
 *All members are optional*
 ```javascript
     {
-		name: name,
-		description: description,
-		type: type,
+		"name": "New Program",
+		"description": "A new program with an updated description",
+		"type": "mobile game" // can only be either "mobile game" or "website"
     }
 ```
 
 Example reponse body
 ```javascript
     {
-        status: 'ok',
-        program: updatedProgram,
+        "status": "ok",
+        "program": {
+                   "name": "New Program",
+		   "description": "A new program with an updated description",
+		   "type": "mobile game"
+                   }
     }
 ```
 
