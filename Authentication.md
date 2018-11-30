@@ -5,7 +5,8 @@ Note: every user is considered either a "Teacher" or a "Student". Developers or 
 
 #### Route: `/api/session/login`  
 Method: `POST`  
-This route requires no JWT.
+Authentication: This route requires no JWT.
+
 Example request body:
 ```javascript
     {
@@ -44,7 +45,8 @@ Well you're able to sign in now, but what about registering in the first place? 
 
 ##### Route: `/api/session/register`  
 Method: `POST`  
-This route requires no JWT.
+Authentication: This route requires no JWT.
+
 Example request body:
 ```javascript
     {
@@ -75,7 +77,8 @@ If the teacher is not already found in the database and everything checks out, e
 
 #### Route: `/api/session/student`  
 Method: `POST`  
-This route requires no JWT
+Authentication: This route requires no JWT
+
 Example request body:
 ```javascript
     {
@@ -98,12 +101,13 @@ This route changes the password for the logged in teacher.
 
 #### Route: `/api/session/resetpassword`  
 Method: `POST`  
-This route requires a Teacher JWT
+Authentication: This route requires a Teacher JWT
+
 Example request body:
 ```javascript
     {
         password: "NewPassword", //The new password, must be at least 7 characters
-        confirm_passport: "NewPassword" //Same password again, no client side validation here!
+        confirm_password: "NewPassword" // Same password again, no client side validation here!
     }
 ```
 
@@ -117,9 +121,10 @@ Example response body:
 ## Get Teacher Info
 This route gets the information stored on the logged in teacher.
 
-Route: `/api/session/info`  
+#### Route: `/api/session/info`  
 Method: `GET`
-This route requires a Teacher JWT
+Authentication: This route requires a Teacher JWT
+
 Example request body:
 ```javascript
     {
