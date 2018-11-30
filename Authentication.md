@@ -82,7 +82,7 @@ Authentication: This route requires no JWT
 Example request body:
 ```javascript
     {
-        student_id: '503' // The 3-Digit student ID
+        id: '001503' // The 6-digit conjoined teacher_id + student_id
     }
 ```
 
@@ -90,11 +90,19 @@ Example response body:
 ```javascript
     {
         status: 'ok',
-        token: jwtToken,
-        student: student
+        token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjViYjE0OTVmNjMyNDBhZDUzNGQ0MGMzNyIsInR5cGUiOiJzdHVkZW50IiwiaWF0IjoxNTQzNTk5MTY3fQ.6kYl3oHfsW52WB4cSE9gUyaB4qIHMigHKaVo620J0y0',
+        student: {
+            "deleted": false,
+            "_id": "5bb1495f63240ad534d40c37",
+            "student_id": "109",
+            "teacher": "5bdf58e7b9bfebb9ee3848d9",
+            "createdAt": "2018-09-30T22:08:33.224Z",
+            "updatedAt": "2018-09-30T22:08:33.224Z",
+            "__v": 0
+        }
     }
 ```
-Note: students are created using the [students API](https://github.com/jvt/Brainy-Kids/wiki/API#create)
+_Note: students are created using the [students API](https://github.com/jvt/Brainy-Kids/wiki/API#create)_
 
 ## Reset Teacher Password
 This route changes the password for the logged in teacher.
@@ -139,7 +147,7 @@ Example response body:
             name: "LoggedInTeachers Name",
             email: "teachersEmail@aol.com",
             teacher_id: "007", //Three digit teacher id as a string
-            _id: "23234a344e9304f909b09c" //Internal id used for API calls
+            _id: "23234a344e9304f909b09c" // Internal id used for API calls
         }
     }
 ```
@@ -161,10 +169,10 @@ Example response body:
     {
         status: 'ok',
         teacher: {
-            teacher: "398593284923a0099e0099d0", //Internal id of the Teacher this student is associated with
-            student_id: "007", //Three digit student id as a string
-            _id: "23234a344e9304f909b09c", //Internal id used for API calls
-            deleted: false //True if this student has been deleted
+            teacher: "398593284923a0099e0099d0", // Internal id of the Teacher this student is associated with
+            student_id: "007", // Three digit student id as a string
+            _id: "23234a344e9304f909b09c", // Internal id used for API calls
+            deleted: false // True if this student has been deleted
         }
     }
 ```
