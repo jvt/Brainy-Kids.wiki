@@ -68,7 +68,7 @@ Example reponse body
         "student": {
                     "student_id": "5bb1495f63240ad534d40f6f",
                     "teacher: "43b1795f63240cd534940f2f",
-                    "deleted": "false",
+                    "deleted": "false"
                     }
     }
 ```
