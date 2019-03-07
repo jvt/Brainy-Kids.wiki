@@ -1,6 +1,6 @@
 # Programs
 ### Get all
-Route: `/api/program`  
+Route: `/api/programs`  
 Method: `GET`  
 *Empty request body*  
 Example response body:  
