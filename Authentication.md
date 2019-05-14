@@ -176,3 +176,41 @@ Example response body:
         }
     }
 ```
+
+## Teacher forgot login
+Did you as a teacher forget your password? Never fear! We implemented an email-based password recovery system. If you post an email to this route, the system will use the system's Gmail account brainyhearatale@gmail.com to send a password recovery email in the format: https://teacherportal.hearatale.com/api/session/forgotpassword?tid=' + teacher._id +'?pid=' + passwordResetModel._id
+
+Route: `/api/session/forgotpassword`  
+Method: `POST`
+Example request body:
+```javascript
+    {
+        email: teacheremail@teaching.edu
+    }
+```
+
+Example response body:
+```javascript
+    {
+        status: 'ok',
+        message: 'Email was sent to teacheremail@teaching.edu'
+    }
+```
+
+Route: `/api/session/forgotpassword`  
+Method: `GET`
+Example query:
+```javascript
+    https://teacherportal.hearatale.com/api/session/forgotpassword?tid=' + teacher._id +'?pid=' + passwordResetModel._id
+```
+
+Example response body:
+```javascript
+{
+    status: 'ok',
+    message: 'Your new password is: ' + DEFAULT_NEW_PASSWORD
+}
+```
+
+(the DEFAULT_NEW_PASSWORD is 'youshouldreallychangethis')
+
